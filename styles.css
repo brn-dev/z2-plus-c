@@ -46,17 +46,20 @@ h1 { margin: 0 0 35px -.035em; font-size: clamp(160px, 24vw, 360px); line-height
 .details { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr); gap: clamp(48px, 8vw, 128px); padding-block: 66px 76px; }
 h2 { margin: 0 0 25px; font-size: 12px; line-height: 1.5; text-transform: uppercase; letter-spacing: .14em; font-weight: 500; color: var(--muted); }
 .releases { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.release { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: start; gap: 20px; min-height: 105px; border-bottom: 1px solid var(--line); padding: 16px 0; }
-.release-cover { display: block; width: 72px; height: 72px; object-fit: cover; background: var(--ink); }
+.release { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: start; gap: 7px 20px; min-height: 105px; border-bottom: 1px solid var(--line); padding: 16px 0; }
+.release-cover { display: block; grid-row: span 2; width: 72px; height: 72px; object-fit: cover; background: var(--ink); }
 .release-info { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
 h3 { font-size: clamp(19px, 2vw, 28px); line-height: 1.3; letter-spacing: -.035em; font-weight: 400; margin: 0; }
 .release-meta { font: 11px/1.5 "Courier New", monospace; color: var(--muted); }
-.track-links { display: flex; flex-wrap: wrap; gap: 2px 14px; }
-.track-links a { display: inline-flex; align-items: center; min-height: 28px; color: var(--sage); font-size: 12px; line-height: 1.35; text-decoration: underline; text-underline-offset: 0.22em; }
-.track-links a:hover { color: var(--paper); }
+.service-icons { position: absolute; }
+.track-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.track-links a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; }
+.track-links a:hover { background: rgb(244 240 229 / .14); border-color: var(--sage); }
 .track-links a:focus-visible { outline-offset: 2px; }
+.track-links svg { display: block; fill: currentColor; }
 .side-sections { display: flex; flex-direction: column; gap: 56px; min-width: 0; align-self: start; }
 .detail-link { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-top: 20px; border-top: 1px solid var(--line); width: 100%; font-size: clamp(15px, 1.3vw, 19px); line-height: 1.5; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.detail-link:not(:last-child) { padding-bottom: 20px; }
 .detail-link:hover { color: var(--sage); }
 .detail-link .arrow { width: 17px; height: 17px; }
 .footer { min-height: 78px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 11px; color: var(--muted); }
@@ -77,7 +80,8 @@ h3 { font-size: clamp(19px, 2vw, 28px); line-height: 1.3; letter-spacing: -.035e
   .site-background img { position: absolute; bottom: 0; height: 140%; }
   .details { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-block: 48px; }
   .side-sections { gap: 48px; }
-  .detail-link { padding-block: 20px; border-bottom: 1px solid var(--line); }
+  .detail-link { padding-block: 20px; }
+  .detail-link:last-child { border-bottom: 1px solid var(--line); }
 }
 
 @media (max-width: 600px) {
@@ -93,17 +97,21 @@ h3 { font-size: clamp(19px, 2vw, 28px); line-height: 1.3; letter-spacing: -.035e
   .streaming-links { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 360px; margin-inline: 0 auto; }
   .streaming-links a { min-height: 48px; padding-inline: 12px; font-size: 13px; }
   h2 { margin-bottom: 20px; }
-  .release { grid-template-columns: 56px minmax(0, 1fr); gap: 14px; min-height: 85px; padding-block: 14px; }
+  .release { grid-template-columns: 56px minmax(0, 1fr); gap: 7px 14px; min-height: 85px; padding-block: 14px; }
   .release-cover { width: 56px; height: 56px; }
   .release-info { gap: 5px; }
   h3 { font-size: clamp(18px, 4.8vw, 21px); }
   .release-meta { font-size: 10px; }
-  .track-links { gap: 2px 12px; }
-  .track-links a { min-height: 32px; }
   .footer { min-height: 72px; display: grid; grid-template-columns: 1fr auto; gap: 0 16px; padding-block: 12px; }
   .footer small { grid-column: 1 / -1; }
   .footer a { padding-block: 12px; white-space: nowrap; }
   .footer > a { grid-column: 2; }
+}
+
+@media (max-width: 400px) {
+  .release-cover { grid-row: auto; }
+  .track-links { grid-column: 1 / -1; column-gap: 3px; }
+  .track-links a:focus-visible { outline-offset: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
