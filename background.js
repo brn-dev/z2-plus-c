@@ -1,6 +1,7 @@
 (() => {
   const scene = document.querySelector('.hero');
-  const artwork = document.querySelector('.site-background img');
+  const background = document.querySelector('.site-background');
+  const artwork = background?.querySelector('img');
   if (!scene || !artwork) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -52,17 +53,20 @@
 
     // Start gently near the top, then settle into a steady blur past the intro.
     blurStart = Math.min(height * 0.12, 64);
-    blurEnd = sceneBottom + Math.min(window.innerHeight * 0.2, 160);
+    blurEnd = sceneBottom + Math.min(background.clientHeight * 0.2, 160);
     scheduleUpdate();
   }
 
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
-  window.addEventListener('resize', measureScene, { passive: true });
   window.addEventListener('pageshow', measureScene);
   reducedMotion.addEventListener('change', scheduleUpdate);
 
   if ('ResizeObserver' in window) {
-    new ResizeObserver(measureScene).observe(scene);
+    const observer = new ResizeObserver(measureScene);
+    observer.observe(scene);
+    observer.observe(background);
+  } else {
+    window.addEventListener('resize', measureScene, { passive: true });
   }
 
   measureScene();

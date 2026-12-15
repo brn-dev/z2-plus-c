@@ -19,8 +19,9 @@
     <meta property="og:image:height" content="503">
     <meta property="og:image:alt" content="Spiraling fractal artwork in sage, gold, and deep blue.">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="styles.css?v=12">
-    <script src="background.js?v=3" defer></script>
+    <link rel="stylesheet" href="styles.css?v=14">
+    <script src="background.js?v=4" defer></script>
+    <script src="assets/share.js" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -303,6 +304,35 @@
             <a class="detail-link" href="https://brn-dev.github.io/hummingbird-synth/" target="_blank" rel="noopener noreferrer">Hummingbird Synth<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
           </section>
         </div>
+      </div>
+      <div class="page-width">
+        <details id="qr" hidden>
+          <summary title="Share via QR code" aria-label="Share via QR code">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 13v4h4v4h4M18 14h4M13 21h2"/>
+            </svg>
+            <span>Share via QR code</span>
+          </summary>
+          <div class="qr-panel">
+            <div class="qr-controls">
+              <label for="qr-target">Artist or track</label>
+              <select id="qr-target"></select>
+              <label for="qr-platform">Streaming platform</label>
+              <select id="qr-platform"></select>
+              <a id="qr-download" download hidden>Download QR code
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+                </svg>
+              </a>
+            </div>
+            <div class="qr-card" aria-live="polite">
+              <strong id="qr-title"></strong>
+              <span id="qr-subtitle"></span>
+              <img id="qr-image" width="216" height="216" alt="QR code">
+              <a id="qr-url" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+          </div>
+        </details>
       </div>
     </main>
 

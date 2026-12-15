@@ -1,6 +1,6 @@
 # z²+c
 
-Minimal artist website for **z²+c**, formerly **Formic Heist**. Plain HTML, CSS, and a small script for the scrolling background effect, with no dependencies, build step, or third-party embeds.
+Minimal artist website for **z²+c**, formerly **Formic Heist**. Plain HTML, CSS, and JavaScript with no build step or third-party embeds.
 
 ## Preview locally
 
@@ -32,6 +32,12 @@ The included [workflow](.github/workflows/pages.yml) publishes only the website 
 - `assets/covers/`: release artworks, retrieved from the linked Spotify releases via public oEmbed metadata and stored locally as WebP images.
 
 All local asset paths are relative so the site works under the `/z2-plus-c/` GitHub Pages path. If you move to a different repository or domain, update the canonical URL, Open Graph URLs, and structured-data URLs in `index.html`.
+
+## Share via QR code
+
+Open the small QR icon above the footer or bookmark [the QR panel](https://brn-dev.github.io/z2-plus-c/#qr). Choose the artist profile or a track and a streaming service. The panel reads the existing links in `index.html` and only offers available services. The title, code, and destination URL fit in one screenshot. Download QR code saves just the code as a PNG.
+
+`assets/share.js` loads [qrcode-generator 2.0.4](https://github.com/kazuhikoarase/qrcode-generator) from `assets/vendor/` when you open the panel. All codes are generated in the browser.
 
 ## Music links
 
