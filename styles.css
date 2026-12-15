@@ -124,7 +124,7 @@ h3 { font-size: clamp(19px, 2vw, 28px); line-height: 1.3; letter-spacing: -.035e
   border-top: 1px solid var(--line);
 }
 
-.qr-controls > label { display: block; margin-bottom: 6px; padding: 0; }
+.qr-controls label { display: block; margin-bottom: 6px; padding: 0; }
 #qr select {
   display: block;
   width: 100%;

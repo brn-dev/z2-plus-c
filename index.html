@@ -19,9 +19,9 @@
     <meta property="og:image:height" content="503">
     <meta property="og:image:alt" content="Spiraling fractal artwork in sage, gold, and deep blue.">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="styles.css?v=14">
+    <link rel="stylesheet" href="styles.css?v=15">
     <script src="background.js?v=4" defer></script>
-    <script src="assets/share.js" defer></script>
+    <script src="assets/share.js?v=2" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -315,10 +315,12 @@
           </summary>
           <div class="qr-panel">
             <div class="qr-controls">
-              <label for="qr-target">Artist or track</label>
+              <label for="qr-target">Link to</label>
               <select id="qr-target"></select>
-              <label for="qr-platform">Streaming platform</label>
-              <select id="qr-platform"></select>
+              <div id="qr-platform-field">
+                <label for="qr-platform">Streaming platform</label>
+                <select id="qr-platform"></select>
+              </div>
               <a id="qr-download" download hidden>Download QR code
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                   <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>

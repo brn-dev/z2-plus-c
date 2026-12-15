@@ -6,16 +6,26 @@
   const link = document.getElementById('qr-url');
   const platform = document.getElementById('qr-platform');
   const artist = document.getElementById('artist-name').textContent;
-  const releases = [document.querySelector('.streaming-links'), ...document.querySelectorAll('.release')];
-  for (const release of releases) {
-    target.add(new Option(release.querySelector('h3')?.textContent || 'Artist profile'));
-  }
+  const platformField = document.getElementById('qr-platform-field');
+  const profile = { label: 'Artist profile', links: document.querySelectorAll('.streaming-links a') };
+  const destinations = [
+    profile,
+    { label: 'Artist website', url: document.querySelector('link[rel="canonical"]').href },
+    ...Array.from(document.querySelectorAll('.release'), release => ({
+      label: release.querySelector('h3').textContent,
+      links: release.querySelectorAll('.track-links a')
+    }))
+  ];
+  for (const item of destinations) target.add(new Option(item.label));
 
   function updatePlatforms() {
+    const { links } = destinations[target.selectedIndex];
+    platformField.hidden = !links;
+    if (!links) return;
+
     const previous = platform.value;
     platform.replaceChildren();
-    const release = releases[target.selectedIndex];
-    for (const link of release.querySelectorAll('a[href]')) {
+    for (const link of links) {
       const name = link.title || link.querySelector('span').firstChild.textContent.trim();
       const alias = link.querySelector('small')?.textContent;
       const option = new Option(alias ? `${name} (${alias})` : name, name);
@@ -29,11 +39,13 @@
   updatePlatforms();
 
   function destination() {
+    const item = destinations[target.selectedIndex];
+    if (item.url) return { title: artist, subtitle: item.label, url: item.url };
+
     const service = platform.selectedOptions[0];
-    const profile = target.selectedIndex === 0;
     return {
-      title: profile ? artist : target.value,
-      subtitle: `${profile ? 'Artist profile' : artist} · ${service.text}`,
+      title: item === profile ? artist : item.label,
+      subtitle: `${item === profile ? item.label : artist} · ${service.text}`,
       url: service.dataset.url
     };
   }
