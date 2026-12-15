@@ -24,7 +24,7 @@ The included [workflow](.github/workflows/pages.yml) publishes only the website 
 
 ## Edit the site
 
-- `index.html`: name, artist links, selected releases, contact email, and search/social metadata.
+- `index.html`: name, artist links, individual tracks and their streaming links, contact email, and search/social metadata.
 - `styles.css`: layout, colors, typography, and responsive styles.
 - `background.js`: gently blurs the background shortly after scrolling begins, then holds a softer blur past the name section. The artwork stays sharp at the top and when reduced motion is requested; the site also works without JavaScript.
 - `assets/`: optimized copies of the supplied fractal background and streaming avatar, plus icons and a social preview. The original image files are untouched.
@@ -35,16 +35,6 @@ All local asset paths are relative so the site works under the `/z2-plus-c/` Git
 
 ## Music links
 
-Verified against the Spotify catalog on 22 October 2026:
-
-- [z²+c](https://open.spotify.com/artist/43GtAhy3MgPl7sO7vcgCUi)
-- [Formic Heist](https://open.spotify.com/artist/3Wajq1A7KgX94P1Qio5evn)
-- [Ponder](https://open.spotify.com/track/3eAiBPY3VpMuU9Klkc1Mof)
-- [Need for Madness](https://open.spotify.com/track/4YJPfUn0nmeZBmAkRySrpQ)
-- [Endless Waves](https://open.spotify.com/album/0X7RCTHh4fOiSO1XjiJKNJ) (listed as “(Beta) Endless Waves” on Spotify)
-- [Time](https://open.spotify.com/track/0993Kr9kOsj6Ar2EtsSqd4)
-- [C419](https://open.spotify.com/album/35CZBAhLH6C6ykwEhOwAXv) (listed as “(Beta) C419” on Spotify)
-- [Beyond the Stars](https://open.spotify.com/album/3vQQvyihBr64PmZPmrL1lt) (listed as “(Beta) Beyond the Stars” on Spotify)
-- [Invasion](https://open.spotify.com/track/0QBA24ezqwsDz0UW1pwrYJ)
+Find the individual streaming links in the [Music section](https://brn-dev.github.io/z2-plus-c/#music).
 
 Contact: [z2.plus.c.music@gmail.com](mailto:z2.plus.c.music@gmail.com)
