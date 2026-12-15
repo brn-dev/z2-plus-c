@@ -35,7 +35,7 @@ All local asset paths are relative so the site works under the `/z2-plus-c/` Git
 
 ## Share via QR code
 
-Open the small QR icon above the footer or bookmark [the QR panel](https://brn-dev.github.io/z2-plus-c/#qr). Choose **Artist website** to share the site itself, or choose the artist profile or a track and a streaming service. The panel reads the existing links in `index.html` and only offers available services. The title, code, and destination URL fit in one screenshot. Download QR code saves just the code as a PNG.
+Open the small QR icon above the footer or bookmark [the QR panel](https://brn-dev.github.io/z2-plus-c/#qr). Choose **Artist website** to share the site itself, or choose the artist profile or a track and a streaming service. The panel reads the existing links in `index.html` and only offers available services. **Download QR code** saves a PNG with the title, subtitle, QR code, and full destination URL.
 
 `assets/share.js` loads [qrcode-generator 2.0.4](https://github.com/kazuhikoarase/qrcode-generator) from `assets/vendor/` when you open the panel. All codes are generated in the browser.
 
