@@ -14,13 +14,7 @@ Open [localhost:4173](http://localhost:4173). You can also open `index.html` dir
 
 ## Publish to GitHub Pages
 
-1. Commit and push the site to the `main` branch of `brn-dev/z2-plus-c`.
-2. In the repository, open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
-3. In **Actions**, open **Deploy artist website** and choose **Run workflow** if a deployment has not already started.
-
-Once the deployment succeeds, the site will be available at **https://brn-dev.github.io/z2-plus-c/**. This is the website address to use for your artist profile. Future pushes to `main` deploy automatically.
-
-The included [workflow](.github/workflows/pages.yml) publishes only the website files. No API keys or additional secrets are needed. See [GitHub's publishing-source instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) for the repository setting.
+The [Pages workflow](.github/workflows/pages.yml) publishes the website to [z2c.at](https://z2c.at/) on every push to `main`. In [the repository's Pages settings](https://github.com/brn-dev/z2-plus-c/settings/pages), use **GitHub Actions** as the source, set the custom domain to `z2c.at` and enable **Enforce HTTPS**.
 
 ## Edit the site
 
@@ -31,16 +25,16 @@ The included [workflow](.github/workflows/pages.yml) publishes only the website 
 - `assets/fractal-3840-lossless.webp`: the full 3840 × 1608 background, encoded losslessly from the supplied PNG. Its decoded pixels match the original. All screen sizes use this version to preserve fine detail when the image fills the viewport.
 - `assets/covers/`: release artworks, retrieved from the linked Spotify releases via public oEmbed metadata and stored locally as WebP images.
 
-All local asset paths are relative so the site works under the `/z2-plus-c/` GitHub Pages path. If you move to a different repository or domain, update the canonical URL, Open Graph URLs, and structured-data URLs in `index.html`.
+All local asset paths are relative. The **Artist website** QR code uses the canonical URL in `index.html`. Keep that URL, the Open Graph URLs and the structured data in sync if the domain changes.
 
 ## Share via QR code
 
-Open the small QR icon above the footer or bookmark [the QR panel](https://brn-dev.github.io/z2-plus-c/#qr). Choose **Artist website** to share the site itself, or choose the artist profile or a track and a streaming service. The panel reads the existing links in `index.html` and only offers available services. **Download QR code** saves a PNG with the title, subtitle, QR code, and full destination URL.
+Open the small QR icon above the footer or bookmark [the QR panel](https://z2c.at/#qr). Choose **Artist website** to share the site itself, or choose the artist profile or a track and a streaming service. The panel reads the existing links in `index.html` and only offers available services. **Download QR code** saves a PNG with the title, subtitle, QR code, and full destination URL.
 
 `assets/share.js` loads [qrcode-generator 2.0.4](https://github.com/kazuhikoarase/qrcode-generator) from `assets/vendor/` when you open the panel. All codes are generated in the browser.
 
 ## Music links
 
-Find the individual streaming links in the [Music section](https://brn-dev.github.io/z2-plus-c/#music).
+Find the individual streaming links in the [Music section](https://z2c.at/#music).
 
-Contact: [z2.plus.c.music@gmail.com](mailto:z2.plus.c.music@gmail.com)
+Contact [hello@z2c.at](mailto:hello@z2c.at).
