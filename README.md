@@ -27,6 +27,12 @@ The [Pages workflow](.github/workflows/pages.yml) publishes the website to [z2c.
 
 All local asset paths are relative. The **Artist website** QR code uses the canonical URL in `index.html`. Keep that URL, the Open Graph URLs and the structured data in sync if the domain changes.
 
+## Search and track links
+
+When adding a release in `index.html`, give its list item a unique, stable ID like `ponder`. Add the matching title, duration and [track link](https://z2c.at/#ponder) to the `MusicGroup.track` list in the JSON-LD block. For example, 3 minutes and 27 seconds is `PT3M27S`.
+
+The [sitemap](https://z2c.at/sitemap.xml) lists the homepage. All tracks are sections of that page.
+
 ## Share via QR code
 
 Open the small QR icon above the footer or bookmark [the QR panel](https://z2c.at/#qr). Choose **Artist website** to share the site itself, or choose the artist profile or a track and a streaming service. The panel reads the existing links in `index.html` and only offers available services. **Download QR code** saves a PNG with the title, subtitle, QR code, and full destination URL.
